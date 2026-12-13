@@ -26,7 +26,7 @@
 
     <string name="crew">Crew</string>
     <string name="favourite">Gesehen</string>
-    <string name="your_fav_movies_appear_here">Ihre gesehenen Filme erscheinen hier.</string>
+    <string name="your_fav_movies_appear_here">Ihre gesehenen Filme/Serien werden hier angezeigt.</string>
     <string name="your_watchlist_movies_appear_here">Ihre Merkliste erscheint hier.</string>
 
     <!-- Added by translation pass -->
@@ -174,6 +174,19 @@
     <string name="person_died">Gestorben</string>
     <string name="person_age">Alter</string>
     <string name="person_birthplace">Geburtsort</string>
+    <string name="person_role_acting">Schauspieler</string>
+    <string name="person_role_directing">Regisseur</string>
+    <string name="person_role_writing">Drehbuchautor</string>
+    <string name="person_role_production">Produzent</string>
+    <string name="person_role_editing">Filmeditor</string>
+    <string name="person_role_camera">Kamera</string>
+    <string name="person_role_sound">Ton</string>
+    <string name="person_role_art">Szenenbild</string>
+    <string name="person_role_costume_makeup">Kostüm &amp; Maske</string>
+    <string name="person_role_visual_effects">Visuelle Effekte</string>
+    <string name="person_role_lighting">Licht</string>
+    <string name="person_role_crew">Crew</string>
+    <string name="person_role_creator">Serienschöpfer</string>
     <string name="person_credits">Titel</string>
     <string name="lists_relogin_required_message">Listen können jetzt neben Filmen auch Serien enthalten. Melden Sie sich einmal erneut bei TMDB an, um Ihre Listen weiter zu nutzen.</string>
     <string name="similar">Ähnliche Filme</string>

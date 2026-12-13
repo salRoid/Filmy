@@ -334,6 +334,8 @@ fun HeaderInfoCard(
                         Text(
                             text = state.runtimeText,
                             style = MaterialTheme.typography.bodyMedium,
+                            maxLines = 1,
+                            softWrap = false,
                             modifier = Modifier.alpha(if (paletteColors != null) 1f else 0.6f),
                             color = paletteColors?.vibrantBodyTextColor?.let { Color(it) }
                                 ?: Color.Unspecified
@@ -341,9 +343,22 @@ fun HeaderInfoCard(
                     }
 
                     if (state.releaseDateText.isNotEmpty()) {
+                        // Narrow screens can't fit "15 Mar 2026" next to the poster, so
+                        // fall back to just the year instead of wrapping onto a 2nd line.
+                        var showYearOnly by remember(state.releaseDateText) { mutableStateOf(false) }
                         Text(
-                            text = state.releaseDateText,
+                            text = if (showYearOnly && state.releaseYearText.isNotEmpty()) {
+                                state.releaseYearText
+                            } else {
+                                state.releaseDateText
+                            },
                             style = MaterialTheme.typography.bodyMedium,
+                            maxLines = 1,
+                            softWrap = false,
+                            overflow = TextOverflow.Ellipsis,
+                            onTextLayout = { result ->
+                                if (!showYearOnly && result.hasVisualOverflow) showYearOnly = true
+                            },
                             modifier = Modifier.alpha(if (paletteColors != null) 1f else 0.6f),
                             color = paletteColors?.vibrantBodyTextColor?.let { Color(it) }
                                 ?: Color.Unspecified
@@ -473,6 +488,7 @@ fun DetailsHeaderPreview() {
                 genres = "Action / Sci-Fi",
                 runtimeText = "2h 28m",
                 releaseDateText = " • 16 Jul 2010",
+                releaseYearText = " • 2010",
                 youtubeTrailers = null,
                 isWatched = false,
                 isWatchlist = false,

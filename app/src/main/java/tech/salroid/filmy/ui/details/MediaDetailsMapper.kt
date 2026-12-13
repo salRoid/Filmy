@@ -58,6 +58,8 @@ class MediaDetailsMapper @Inject constructor(
             val runtimeText = if (hours > 0 || mins > 0) context.getString(R.string.runtime_hours_minutes, hours, mins) else ""
             val releaseDate = movie.releaseDate?.toReadableDate() ?: ""
             val releaseDateText = if (runtimeText.isNotEmpty() && releaseDate.isNotEmpty()) " • $releaseDate" else releaseDate
+            val releaseYear = movie.releaseDate?.take(4)?.takeIf { it.length == 4 && it.all(Char::isDigit) } ?: ""
+            val releaseYearText = if (runtimeText.isNotEmpty() && releaseYear.isNotEmpty()) " • $releaseYear" else releaseYear
 
             return MediaDetailsUiState(
                 mediaId = movie.id,
@@ -69,6 +71,7 @@ class MediaDetailsMapper @Inject constructor(
                 genres = movie.genres.joinToString(" / ") { it.name ?: "" },
                 runtimeText = runtimeText,
                 releaseDateText = releaseDateText,
+                releaseYearText = releaseYearText,
                 youtubeTrailers = mapTrailers(movie.trailers, movie.videos),
                 isWatched = movie.watched,
                 isWatchlist = movie.watchlist,
@@ -100,6 +103,8 @@ class MediaDetailsMapper @Inject constructor(
             val runtimeText = if (runtime > 0) context.getString(R.string.runtime_minutes, runtime) else ""
             val releaseDate = tv.firstAirDate?.toReadableDate() ?: ""
             val releaseDateText = if (runtimeText.isNotEmpty() && releaseDate.isNotEmpty()) " • $releaseDate" else releaseDate
+            val releaseYear = tv.firstAirDate?.take(4)?.takeIf { it.length == 4 && it.all(Char::isDigit) } ?: ""
+            val releaseYearText = if (runtimeText.isNotEmpty() && releaseYear.isNotEmpty()) " • $releaseYear" else releaseYear
 
             return MediaDetailsUiState(
                 mediaId = tv.id ?: 0,
@@ -111,6 +116,7 @@ class MediaDetailsMapper @Inject constructor(
                 genres = tv.genres.joinToString(" / ") { it.name ?: "" },
                 runtimeText = runtimeText,
                 releaseDateText = releaseDateText,
+                releaseYearText = releaseYearText,
                 youtubeTrailers = mapTrailers(tv.trailers, tv.videos),
                 isWatched = movie?.watched ?: false,
                 isWatchlist = movie?.watchlist ?: false,

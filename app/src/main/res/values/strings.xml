@@ -37,7 +37,7 @@
     <string name="crew">Crew</string>
     <string name="watchlist">Watch List</string>
     <string name="favourite">Watched</string>
-    <string name="your_fav_movies_appear_here">Your watched movies appear here.</string>
+    <string name="your_fav_movies_appear_here">Your watched movies/shows will appear here.</string>
     <string name="your_watchlist_movies_appear_here">Your watchlist appears here.</string>
     <string name="syncing_tmdb_account">Syncing with your TMDB account…</string>
 
@@ -216,6 +216,19 @@
     <string name="person_died">Died</string>
     <string name="person_age">Age</string>
     <string name="person_birthplace">Birthplace</string>
+    <string name="person_role_acting">Actor</string>
+    <string name="person_role_directing">Director</string>
+    <string name="person_role_writing">Writer</string>
+    <string name="person_role_production">Producer</string>
+    <string name="person_role_editing">Editor</string>
+    <string name="person_role_camera">Cinematographer</string>
+    <string name="person_role_sound">Sound</string>
+    <string name="person_role_art">Art direction</string>
+    <string name="person_role_costume_makeup">Costume &amp; make-up</string>
+    <string name="person_role_visual_effects">Visual effects</string>
+    <string name="person_role_lighting">Lighting</string>
+    <string name="person_role_crew">Crew</string>
+    <string name="person_role_creator">Creator</string>
     <string name="person_credits">Credits</string>
     <string name="similar">Similar</string>
     <string name="similar_shows">Similar Shows</string>

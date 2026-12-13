@@ -1,0 +1,102 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fbfbfd;
+  --text: #1c1b1f;
+  --muted: #5f5c66;
+  --accent: #b3261e;
+  --border: #e3e1e8;
+  --surface: #f2f0f5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141317;
+    --text: #e6e1e5;
+    --muted: #a9a5b0;
+    --accent: #ffb4ab;
+    --border: #2f2d34;
+    --surface: #1e1d22;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+header.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+header.brand img { width: 40px; height: 40px; border-radius: 10px; }
+header.brand a { color: inherit; text-decoration: none; font-weight: 600; font-size: 18px; }
+
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 4px; }
+h2 { font-size: 20px; margin: 40px 0 8px; }
+
+.updated { color: var(--muted); margin: 0 0 24px; }
+
+a { color: var(--accent); }
+
+ul { padding-left: 22px; }
+li { margin: 4px 0; }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+th { background: var(--surface); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.links a {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+}
+.links a:hover { background: var(--surface); }
+
+footer { margin-top: 56px; color: var(--muted); font-size: 14px; }
+
+/* Stack the services table on phones instead of scrolling sideways. */
+@media (max-width: 600px) {
+  .table-wrap { border: 0; border-radius: 0; overflow: visible; }
+  table { min-width: 0; }
+  thead { display: none; }
+  tr {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px 0;
+    margin-bottom: 12px;
+  }
+  td { display: block; border: 0; padding: 6px 14px; }
+  td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  td:first-child { font-weight: 600; }
+  td:first-child::before { display: none; }
+}

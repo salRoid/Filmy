@@ -70,6 +70,7 @@ import tech.salroid.filmy.data.local.model.CastCrewDetailsResponse
 import tech.salroid.filmy.ui.common.shiftedUntil
 import tech.salroid.filmy.ui.theme.AppTheme
 import tech.salroid.filmy.ui.theme.titleFontFamily
+import tech.salroid.filmy.ui.common.personRoleLabel
 import tech.salroid.filmy.utility.toReadableDate
 import java.util.Calendar
 import kotlin.math.roundToInt
@@ -274,7 +275,7 @@ fun PersonTitleCard(
         ) {
             member.knownForDepartment?.takeIf { it.isNotBlank() }?.let { department ->
                 Text(
-                    text = department.uppercase(),
+                    text = personRoleLabel(department).uppercase(),
                     style = MaterialTheme.typography.labelSmall,
                     letterSpacing = 3.sp,
                     color = colors.accent,

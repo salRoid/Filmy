@@ -6,6 +6,7 @@
     <string name="movies">फ़िल्में</string>
     <string name="cast">कलाकार</string>
     <string name="license">लाइसेंस</string>
+    <string name="privacy_policy">गोपनीयता नीति</string>
     <string name="version">संस्करण</string>
     <string name="about">ऐप के बारे में</string>
     <string name="about_screen_tittle">फ़िल्म प्रेमियों के लिए बनाया गया</string>
@@ -25,7 +26,7 @@
 
     <string name="crew">क्रू</string>
     <string name="favourite">देखा गया</string>
-    <string name="your_fav_movies_appear_here">आपकी देखी गई फ़िल्में यहाँ दिखाई देंगी।</string>
+    <string name="your_fav_movies_appear_here">आपकी देखी गई फ़िल्में/शो यहाँ दिखाई देंगे।</string>
     <string name="your_watchlist_movies_appear_here">आपकी वॉचलिस्ट यहाँ दिखाई देगी।</string>
 
     <!-- Added by translation pass -->
@@ -173,6 +174,19 @@
     <string name="person_died">निधन</string>
     <string name="person_age">आयु</string>
     <string name="person_birthplace">जन्मस्थान</string>
+    <string name="person_role_acting">अभिनेता</string>
+    <string name="person_role_directing">निर्देशक</string>
+    <string name="person_role_writing">लेखक</string>
+    <string name="person_role_production">निर्माता</string>
+    <string name="person_role_editing">संपादक</string>
+    <string name="person_role_camera">छायाकार</string>
+    <string name="person_role_sound">ध्वनि</string>
+    <string name="person_role_art">कला निर्देशन</string>
+    <string name="person_role_costume_makeup">वेशभूषा और मेकअप</string>
+    <string name="person_role_visual_effects">विज़ुअल इफ़ेक्ट्स</string>
+    <string name="person_role_lighting">प्रकाश व्यवस्था</string>
+    <string name="person_role_crew">क्रू</string>
+    <string name="person_role_creator">रचनाकार</string>
     <string name="person_credits">क्रेडिट</string>
     <string name="lists_relogin_required_message">सूचियों में अब फ़िल्मों के साथ शो भी जोड़े जा सकते हैं। अपनी सूचियों का उपयोग जारी रखने के लिए TMDB में एक बार फिर लॉग इन करें।</string>
     <string name="similar">मिलती-जुलती फ़िल्में</string>

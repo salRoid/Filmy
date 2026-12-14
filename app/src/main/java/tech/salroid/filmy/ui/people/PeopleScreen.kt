@@ -38,6 +38,7 @@ import tech.salroid.filmy.R
 import tech.salroid.filmy.data.local.model.Person
 import tech.salroid.filmy.ui.common.components.ErrorWidget
 import tech.salroid.filmy.ui.common.components.LoadingWidget
+import tech.salroid.filmy.ui.common.personRoleLabel
 import tech.salroid.filmy.ui.common.components.PaginatedPreviewList
 import tech.salroid.filmy.utility.toUserMessageRes
 
@@ -139,9 +140,9 @@ private fun PersonItem(person: Person, onClick: () -> Unit) {
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center
         )
-        if (!person.knownForDepartment.isNullOrBlank()) {
+        person.knownForDepartment?.takeIf { it.isNotBlank() }?.let { department ->
             Text(
-                text = person.knownForDepartment ?: "",
+                text = personRoleLabel(department),
                 style = MaterialTheme.typography.labelSmall,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

@@ -15,6 +15,8 @@ data class MediaDetailsUiState(
     val genres: String,
     val runtimeText: String,
     val releaseDateText: String,
+    /** Year-only fallback for [releaseDateText], used when the full date doesn't fit. */
+    val releaseYearText: String = "",
     val youtubeTrailers: List<Youtube>?,
     val isWatched: Boolean,
     val isWatchlist: Boolean,

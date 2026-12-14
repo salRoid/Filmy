@@ -95,6 +95,9 @@ fun AppSearchBar(
                 ),
             inputField = {
                 SearchBarDefaults.InputField(
+                    // M3 defaults to 56dp; 52dp looks less bulky under the
+                    // branding header and stays above the 48dp touch target.
+                    modifier = Modifier.height(52.dp),
                     state = textFieldState,
                     onSearch = {
                         onSearch(textFieldState.text.toString())

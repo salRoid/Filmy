@@ -6,6 +6,7 @@
     <string name="movies">Películas</string>
     <string name="cast">Reparto</string>
     <string name="license">Licencia</string>
+    <string name="privacy_policy">Política de privacidad</string>
     <string name="version">Versión</string>
     <string name="about">Acerca de</string>
     <string name="about_screen_tittle">Hecho para cinéfilos</string>
@@ -25,7 +26,7 @@
 
     <string name="crew">Equipo</string>
     <string name="favourite">Vistas</string>
-    <string name="your_fav_movies_appear_here">Tus películas vistas aparecen aquí.</string>
+    <string name="your_fav_movies_appear_here">Tus películas/series vistas aparecerán aquí.</string>
     <string name="your_watchlist_movies_appear_here">Tu lista de seguimiento aparece aquí.</string>
 
     <!-- Added by translation pass -->
@@ -173,6 +174,19 @@
     <string name="person_died">Fallecimiento</string>
     <string name="person_age">Edad</string>
     <string name="person_birthplace">Origen</string>
+    <string name="person_role_acting">Actor</string>
+    <string name="person_role_directing">Director</string>
+    <string name="person_role_writing">Guionista</string>
+    <string name="person_role_production">Productor</string>
+    <string name="person_role_editing">Montador</string>
+    <string name="person_role_camera">Director de fotografía</string>
+    <string name="person_role_sound">Sonido</string>
+    <string name="person_role_art">Dirección de arte</string>
+    <string name="person_role_costume_makeup">Vestuario y maquillaje</string>
+    <string name="person_role_visual_effects">Efectos visuales</string>
+    <string name="person_role_lighting">Iluminación</string>
+    <string name="person_role_crew">Equipo técnico</string>
+    <string name="person_role_creator">Creador</string>
     <string name="person_credits">Créditos</string>
     <string name="lists_relogin_required_message">Las listas ahora pueden incluir series además de películas. Inicia sesión en TMDB una vez más para seguir usando tus listas.</string>
     <string name="similar">Similares</string>

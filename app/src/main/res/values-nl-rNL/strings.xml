@@ -5,6 +5,7 @@
     <string name="movies">Films</string>
     <string name="cast">Cast</string>
     <string name="license">Licentie</string>
+    <string name="privacy_policy">Privacybeleid</string>
     <string name="version">Versie</string>
     <string name="about">Over</string>
     <string name="about_screen_tittle">Gemaakt voor filmliefhebbers</string>
@@ -24,7 +25,7 @@
 
     <string name="crew">Crew</string>
     <string name="favourite">Bekeken</string>
-    <string name="your_fav_movies_appear_here">Je bekeken films verschijnen hier.</string>
+    <string name="your_fav_movies_appear_here">Je bekeken films/series verschijnen hier.</string>
     <string name="your_watchlist_movies_appear_here">Je kijklijst verschijnt hier.</string>
 
     <!-- Added by translation pass -->
@@ -172,6 +173,19 @@
     <string name="person_died">Overleden</string>
     <string name="person_age">Leeftijd</string>
     <string name="person_birthplace">Geboorteplaats</string>
+    <string name="person_role_acting">Acteur</string>
+    <string name="person_role_directing">Regisseur</string>
+    <string name="person_role_writing">Schrijver</string>
+    <string name="person_role_production">Producent</string>
+    <string name="person_role_editing">Editor</string>
+    <string name="person_role_camera">Cameraman</string>
+    <string name="person_role_sound">Geluid</string>
+    <string name="person_role_art">Art direction</string>
+    <string name="person_role_costume_makeup">Kostuum &amp; make-up</string>
+    <string name="person_role_visual_effects">Visuele effecten</string>
+    <string name="person_role_lighting">Belichting</string>
+    <string name="person_role_crew">Crew</string>
+    <string name="person_role_creator">Bedenker</string>
     <string name="person_credits">Titels</string>
     <string name="lists_relogin_required_message">Lijsten kunnen nu naast films ook series bevatten. Log nog één keer in bij TMDB om je lijsten te blijven gebruiken.</string>
     <string name="similar">Vergelijkbaar</string>

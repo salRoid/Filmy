@@ -291,14 +291,16 @@ fun CastCrewDetailsScreenPreview() {
         )
     )
     AppTheme {
-        CastCrewDetailsBody(
-            paddingValues = PaddingValues(0.dp),
-            details = sampleDetails,
-            combinedCredits = sampleCredits,
-            externalIds = null,
-            memberId = 1,
-            onMovieClick = { _, _, _ -> },
-            onViewAllMoviesClick = { _, _, _ -> }
-        )
+        CompositionLocalProvider(LocalAgeReferenceDate provides PreviewAgeReferenceDate) {
+            CastCrewDetailsBody(
+                paddingValues = PaddingValues(0.dp),
+                details = sampleDetails,
+                combinedCredits = sampleCredits,
+                externalIds = null,
+                memberId = 1,
+                onMovieClick = { _, _, _ -> },
+                onViewAllMoviesClick = { _, _, _ -> }
+            )
+        }
     }
 }

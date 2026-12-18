@@ -1,42 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    package="tech.salroid.filmy">
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <uses-permission android:name="android.permission.WRITE_SYNC_SETTINGS" />
+
+    <!-- Filmy shows no ads; drop the advertising-ID permissions that
+         firebase-analytics merges in. -->
+    <uses-permission
+        android:name="com.google.android.gms.permission.AD_ID"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.ACCESS_ADSERVICES_AD_ID"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION"
+        tools:node="remove" />
 
     <application
         android:name=".FilmyApplication"
         android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:enableOnBackInvokedCallback="true"
+        android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:supportsRtl="true"
-        android:theme="@style/AppTheme.Base"
-        android:usesCleartextTraffic="true"
+        android:localeConfig="@xml/locales_config"
         android:resizeableActivity="true"
-        tools:targetApi="n">
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme"
+        >
 
-        <uses-library android:name="org.apache.http.legacy" android:required="false" />
+        <meta-data
+            android:name="google_analytics_adid_collection_enabled"
+            android:value="false" />
 
         <activity
-            android:name=".FilmyIntro"
-            android:label=" "
-            android:screenOrientation="portrait" />
-        <activity
-            android:name=".activities.MainActivity"
-            android:theme="@style/SplashTheme">
+            android:name=".ui.home.MainActivityCompose"
+            android:exported="true"
+            android:theme="@style/Theme.App.Starting">
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <meta-data android:name="android.app.shortcuts"
+
+            <meta-data
+                android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />
-            <intent-filter>
+
+            <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
 
                 <category android:name="android.intent.category.DEFAULT" />
@@ -47,67 +62,40 @@
                     android:scheme="http" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".activities.MovieDetailsActivity"
-            android:label=" "
-            android:theme="@style/DetailsActivityTheme" />
-        <activity
-            android:name=".activities.CharacterDetailsActivity"
-            android:label="@string/details"
-            android:theme="@style/AppTheme.Base" />
 
-        <provider
-            android:name=".providers.FilmProvider"
-            android:authorities="tech.salroid.filmy"
-            android:exported="false"
-            android:syncable="true" />
+        <!-- Android 13+ stores the per-app language itself (see localeConfig);
+             on older versions AppCompat only persists and re-applies it when
+             this opt-in is present. -->
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
 
-        <activity
-            android:name=".activities.FullCastActivity"
-            android:label=" "
-            android:theme="@style/AppTheme.Base" />
-        <activity
-            android:name=".activities.FullCrewActivity"
-            android:label=" "
-            android:theme="@style/AppTheme.Base" />
-        <activity
-            android:name=".activities.FullMovieActivity"
-            android:label="@string/title_activity_full_movie"
-            android:theme="@style/AppTheme.Base" />
-        <activity
-            android:name=".activities.FullScreenImage"
-            android:label=" "
-            android:theme="@style/FullScreenTheme" />
-        <activity
-            android:name=".activities.SettingsActivity"
-            android:label="@string/title_activity_settings"
-            android:theme="@style/AppTheme.NoActionBar" />
-
-        <meta-data
-            android:name="io.fabric.ApiKey"
-            android:value="62707285253d6b217b66e97e6e602bcab0edc463" />
-
-        <activity android:name=".activities.License" />
-        <activity android:name=".activities.AboutActivity" />
-
-        <receiver android:name=".widget.FilmyWidgetProvider">
+        <receiver
+            android:name=".ui.widget.WatchlistWidgetReceiver"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
-
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/filmy_widget_info" />
         </receiver>
 
-        <activity android:name=".activities.CollectionsActivity" />
-        <activity android:name=".activities.LoginActivity" />
-
-        <meta-data
-            android:name="com.google.android.gms.version"
-            android:value="@integer/google_play_services_version" />
-
+        <receiver
+            android:name=".ui.widget.ToRateWidgetReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/filmy_to_rate_widget_info" />
+        </receiver>
 
     </application>
-
 </manifest>

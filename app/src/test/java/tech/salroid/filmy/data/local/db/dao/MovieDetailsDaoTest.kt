@@ -143,8 +143,15 @@ class MovieDetailsDaoTest {
 
             dao.insert(MovieDetails(id = 2, type = 0, title = "Different movie"))
             dao.insert(MovieDetails(id = 1, type = 1, title = "Same id, different type"))
+            dao.insert(MovieDetails(id = 1, type = 0, title = "The one being watched"))
 
-            expectNoEvents()
+            // Room re-runs the query after any write to the table, so the two
+            // unrelated inserts may each re-emit null, depending on timing. What
+            // matters is that nothing but null arrives before the matching row.
+            var item = awaitItem()
+            while (item == null) item = awaitItem()
+            assertEquals("The one being watched", item.title)
+
             cancelAndIgnoreRemainingEvents()
         }
     }

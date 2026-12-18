@@ -30,11 +30,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -73,6 +75,7 @@ import tech.salroid.filmy.ui.theme.titleFontFamily
 import tech.salroid.filmy.ui.common.personRoleLabel
 import tech.salroid.filmy.utility.toReadableDate
 import java.util.Calendar
+import java.util.GregorianCalendar
 import kotlin.math.roundToInt
 
 // The card is always a dark screen with light billing, whatever its hue.
@@ -82,6 +85,16 @@ private const val COLOR_SHIFT_DURATION_MS = 400
 private val RULE_STROKE_WIDTH = 1.dp
 private val RULE_DASH_LENGTH = 4.dp
 private val RULE_DASH_GAP = 4.dp
+
+/**
+ * The day ages are counted up to; null means today. Previews pin it to
+ * [PreviewAgeReferenceDate] so their screenshots don't change on a birthday.
+ */
+internal val LocalAgeReferenceDate = staticCompositionLocalOf<Calendar?> { null }
+
+/** A fixed "today" for previews: 1 June 2026. */
+internal val PreviewAgeReferenceDate: Calendar
+    get() = GregorianCalendar(2026, Calendar.JUNE, 1)
 
 internal data class TitleCardColors(
     val background: Color,
@@ -318,7 +331,10 @@ fun PersonTitleCard(
 
             val birthday = member.birthday?.takeIf { it.isNotBlank() }
             val deathday = member.deathday?.takeIf { it.isNotBlank() }
-            val age = remember(birthday, deathday) { ageInYears(birthday, deathday) }
+            val ageReferenceDate = LocalAgeReferenceDate.current
+            val age = remember(birthday, deathday, ageReferenceDate) {
+                ageInYears(birthday, deathday, ageReferenceDate ?: Calendar.getInstance())
+            }
 
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -397,14 +413,16 @@ private fun String?.toYearMonthDay(): Triple<Int, Int, Int>? {
 @Composable
 internal fun PersonTitleCardPreview() {
     AppTheme {
-        PersonTitleCard(
-            member = CastCrewDetailsResponse(
-                name = "Brad Pitt",
-                knownForDepartment = "Acting",
-                birthday = "1963-12-18",
-                placeOfBirth = "Shawnee, Oklahoma, USA"
-            ),
-            creditCount = 87
-        )
+        CompositionLocalProvider(LocalAgeReferenceDate provides PreviewAgeReferenceDate) {
+            PersonTitleCard(
+                member = CastCrewDetailsResponse(
+                    name = "Brad Pitt",
+                    knownForDepartment = "Acting",
+                    birthday = "1963-12-18",
+                    placeOfBirth = "Shawnee, Oklahoma, USA"
+                ),
+                creditCount = 87
+            )
+        }
     }
 }
